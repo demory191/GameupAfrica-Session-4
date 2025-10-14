@@ -1,0 +1,197 @@
+[gd_scene load_steps=14 format=4 uid="uid://dbc65dc2ku5ah"]
+
+[ext_resource type="PackedScene" uid="uid://8st4scqt06l8" path="res://components/player/player.tscn" id="1_j5bxb"]
+[ext_resource type="PackedScene" uid="uid://cswheshouik14" path="res://rules_goals/game_logic.tscn" id="2_amcst"]
+[ext_resource type="PackedScene" uid="uid://jnrusvm3gric" path="res://spaces/background.tscn" id="3_2c8x5"]
+[ext_resource type="PackedScene" uid="uid://danlrmsfmsros" path="res://spaces/tilemap.tscn" id="4_2uywq"]
+[ext_resource type="PackedScene" uid="uid://bfudp5fs17cb1" path="res://basic_platform.tscn" id="6_qvwwl"]
+
+[sub_resource type="Animation" id="Animation_rdtpm"]
+resource_name = "left_to_right"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-882, -1564), Vector2(-492, -1564)]
+}
+
+[sub_resource type="Animation" id="Animation_xsgq4"]
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(3720, -1136), Vector2(4415, -1136)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i6wud"]
+_data = {
+"RESET": SubResource("Animation_xsgq4"),
+"left_to_right": SubResource("Animation_rdtpm")
+}
+
+[sub_resource type="Animation" id="Animation_4k2nl"]
+resource_name = "right_left"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y00bn"]
+_data = {
+"right_left": SubResource("Animation_4k2nl")
+}
+
+[sub_resource type="Animation" id="Animation_p1wdr"]
+resource_name = "right_left"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(3043, -2450), Vector2(1547, -2450)]
+}
+
+[sub_resource type="Animation" id="Animation_2lxur"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(3043, -2450)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_n1x5q"]
+_data = {
+"RESET": SubResource("Animation_2lxur"),
+"right_left": SubResource("Animation_p1wdr")
+}
+
+[node name="Level2" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_j5bxb")]
+position = Vector2(869, 799)
+speed = 1000.0
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(0.3, 0.3)
+limit_left = 0
+limit_top = -2477
+limit_right = 6764
+limit_bottom = 1061
+
+[node name="GameLogic" parent="." instance=ExtResource("2_amcst")]
+
+[node name="Background" parent="." instance=ExtResource("3_2c8x5")]
+offset = Vector2(0, -135)
+transform = Transform2D(1, 0, 0, 1, 0, -135)
+
+[node name="TileMapLayer" parent="." instance=ExtResource("4_2uywq")]
+position = Vector2(13, 941)
+tile_map_data = PackedByteArray("AAAAAAAAAAAKAAEAAAABAAAAAAABAAAAAAACAAAAAAABAAAAAAADAAAAAAABAAAAAAAEAAAAAAABAAAAAAAFAAAAAAABAAAAAAAGAAAAAAABAAAAAAAHAAAAAAABAAAAAAAIAAAAAAABAAAAAAAJAAAAAAABAAAAAAAKAAAAAAABAAAAAAALAAAAAAABAAAAAAAMAAAAAAABAAAAAAANAAAAAAABAAAAAAAOAAAAAAABAAAAAAAPAAAAAAABAAAAAAAQAAAAAAABAAAAAAARAAAAAAABAAAAAAASAAAAAAABAAAAAAATAAAAAAABAAAAAAAUAAAAAAABAAAAAAAVAAAAAAABAAAAAAAWAAAAAAABAAAAAAAXAAAAAAABAAAAAAAYAAAAAAABAAAAAAAZAAAAAAABAAAAAAAaAAAAAAABAAAAAAAbAAAAAAABAAAAAAAcAAAAAAABAAAAAAAdAAAAAAABAAAAAAAeAAAAAAABAAAAAAAfAAAAAAABAAAAAAAgAAAAAAABAAAAAAAhAAAAAAABAAAAAAAiAAAAAAABAAAAAAAjAAAAAAABAAAAAAAkAAAAAAABAAAAAAAlAAAAAAABAAAAAAAmAAAAAAABAAAAAAAnAAAAAAABAAAAAAAoAAAAAAABAAAAAAApAAAAAAABAAAAAAArAAAAAAABAAAAAAAqAAAAAAABAAAAAAAtAAAAAAABAAAAAAAsAAAAAAABAAAAAAAuAAAAAAABAAAAAAAvAAAAAAABAAAAAAAwAAAAAAABAAAAAAAxAAAAAAABAAAAAAAyAAAAAAABAAAAAAAzAAAAAAAKAAEAAAA0AAAAAAAKAAEAAAAAAP3/AAAKAAEAAAAAAP7/AAAKAAEAAAAAAP//AAAKAAEAAAAAAOb/AAAKAAEAAAAAAOf/AAAKAAEAAAAAAOj/AAAKAAEAAAAAAOn/AAAKAAEAAAAAAOr/AAAKAAEAAAAAAOv/AAAKAAEAAAAAAOz/AAAKAAEAAAAAAO3/AAAKAAEAAAAAAO7/AAAKAAEAAAAAAO//AAAKAAEAAAAAAPD/AAAKAAEAAAAAAPH/AAAKAAEAAAAAAPL/AAAKAAEAAAAAAPP/AAAKAAEAAAAAAPT/AAAKAAEAAAAAAPX/AAAKAAEAAAAAAPb/AAAKAAEAAAAAAPf/AAAKAAEAAAAAAPj/AAAKAAEAAAAAAPn/AAAKAAEAAAAAAPr/AAAKAAEAAAAAAPv/AAAKAAEAAAAAAPz/AAAKAAEAAAD//+X/AAAKAAEAAAD//+b/AAAKAAEAAAD//+f/AAAKAAEAAAD//+j/AAAKAAEAAAD//+n/AAAKAAEAAAD//+r/AAAKAAEAAAD//+v/AAAKAAEAAAD//+z/AAAKAAEAAAD//+3/AAAKAAEAAAD//+7/AAAKAAEAAAD//+//AAAKAAEAAAD///D/AAAKAAEAAAD///H/AAAKAAEAAAD///L/AAAKAAEAAAD///P/AAAKAAEAAAD///T/AAAKAAEAAAD///X/AAAKAAEAAAD///b/AAAKAAEAAAD///f/AAAKAAEAAAD///j/AAAKAAEAAAD///n/AAAKAAEAAAD///r/AAAKAAEAAAD///v/AAAKAAEAAAD///z/AAAKAAEAAAD///3/AAAKAAEAAAD///7/AAAKAAEAAAD/////AAAKAAEAAAD//wAAAAAKAAEAAAAzAOX/AAAKAAEAAAAzAOb/AAAKAAEAAAAzAOf/AAAKAAEAAAAzAOj/AAAKAAEAAAAzAOn/AAAKAAEAAAAzAOr/AAAKAAEAAAAzAOv/AAAKAAEAAAAzAOz/AAAKAAEAAAAzAO3/AAAKAAEAAAAzAO7/AAAKAAEAAAAzAO//AAAKAAEAAAAzAPD/AAAKAAEAAAAzAPH/AAAKAAEAAAAzAPL/AAAKAAEAAAAzAPP/AAAKAAEAAAAzAPT/AAAKAAEAAAAzAPX/AAAKAAEAAAAzAPb/AAAKAAEAAAAzAPf/AAAKAAEAAAAzAPj/AAAKAAEAAAAzAPn/AAAKAAEAAAAzAPr/AAAKAAEAAAAzAPv/AAAKAAEAAAAzAPz/AAAKAAEAAAAzAP3/AAAKAAEAAAAzAP7/AAAKAAEAAAAzAP//AAAKAAEAAAA0AOX/AAAKAAEAAAA0AOb/AAAKAAEAAAA0AOf/AAAKAAEAAAA0AOj/AAAKAAEAAAA0AOn/AAAKAAEAAAA0AOr/AAAKAAEAAAA0AOv/AAAKAAEAAAA0AOz/AAAKAAEAAAA0AO3/AAAKAAEAAAA0AO7/AAAKAAEAAAA0AO//AAAKAAEAAAA0APD/AAAKAAEAAAA0APH/AAAKAAEAAAA0APL/AAAKAAEAAAA0APP/AAAKAAEAAAA0APT/AAAKAAEAAAA0APX/AAAKAAEAAAA0APb/AAAKAAEAAAA0APf/AAAKAAEAAAA0APj/AAAKAAEAAAA0APn/AAAKAAEAAAA0APr/AAAKAAEAAAA0APv/AAAKAAEAAAA0APz/AAAKAAEAAAA0AP3/AAAKAAEAAAA0AP7/AAAKAAEAAAA0AP//AAAKAAEAAAA=")
+
+[node name="Platforms" type="Node2D" parent="."]
+position = Vector2(2003, 715)
+
+[node name="MovingBasicPlatform" parent="Platforms" instance=ExtResource("6_qvwwl")]
+position = Vector2(3720, -1136)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Platforms/MovingBasicPlatform"]
+libraries = {
+"": SubResource("AnimationLibrary_i6wud")
+}
+autoplay = "left_to_right"
+
+[node name="MovingBasicPlatform2" parent="Platforms" instance=ExtResource("6_qvwwl")]
+position = Vector2(-655, -2624)
+scale = Vector2(1.36, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Platforms/MovingBasicPlatform2"]
+libraries = {
+"": SubResource("AnimationLibrary_y00bn")
+}
+
+[node name="MovingBasicPlatform3" parent="Platforms" instance=ExtResource("6_qvwwl")]
+position = Vector2(3043, -2450)
+scale = Vector2(3.36, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Platforms/MovingBasicPlatform3"]
+libraries = {
+"": SubResource("AnimationLibrary_n1x5q")
+}
+autoplay = "right_left"
+
+[node name="BasicPlatform2" parent="Platforms" instance=ExtResource("6_qvwwl")]
+position = Vector2(4306, -59)
+
+[node name="BasicPlatform8" parent="Platforms" instance=ExtResource("6_qvwwl")]
+position = Vector2(3913, -2223)
+
+[node name="BasicPlatform9" parent="Platforms" instance=ExtResource("6_qvwwl")]
+position = Vector2(271, -2482)
+scale = Vector2(2.19649, 1)
+
+[node name="BasicPlatform12" parent="Platforms" instance=ExtResource("6_qvwwl")]
+position = Vector2(-1751, -2853)
+scale = Vector2(0.516493, 1)
+
+[node name="BasicPlatform13" parent="Platforms" instance=ExtResource("6_qvwwl")]
+position = Vector2(-1616, -2475)
+scale = Vector2(1.23649, 1)
+
+[node name="BasicPlatform" parent="Platforms" instance=ExtResource("6_qvwwl")]
+position = Vector2(3522, -400)
+
+[node name="BasicPlatform3" parent="Platforms" instance=ExtResource("6_qvwwl")]
+position = Vector2(1344, -595)
+rotation = -3.14159
+scale = Vector2(8.24984, -2.17678)
+
+[node name="BasicPlatform6" parent="Platforms" instance=ExtResource("6_qvwwl")]
+position = Vector2(366, -1831)
+rotation = -3.14159
+scale = Vector2(2.84984, -2.17678)
+
+[node name="BasicPlatform11" parent="Platforms" instance=ExtResource("6_qvwwl")]
+position = Vector2(1620, -1831)
+rotation = -3.14159
+scale = Vector2(1.92983, -2.17678)
+
+[node name="BasicPlatform7" parent="Platforms" instance=ExtResource("6_qvwwl")]
+position = Vector2(3945, -1840)
+rotation = -3.14159
+scale = Vector2(2.84984, -2.17678)
+
+[node name="BasicPlatform10" parent="Platforms" instance=ExtResource("6_qvwwl")]
+position = Vector2(2769, -1584)
+rotation = -3.14159
+scale = Vector2(2.84984, -2.17678)
+
+[node name="BasicPlatform4" parent="Platforms" instance=ExtResource("6_qvwwl")]
+position = Vector2(-636, -1027)
+
+[node name="BasicPlatform5" parent="Platforms" instance=ExtResource("6_qvwwl")]
+position = Vector2(-1501, -1202)
+scale = Vector2(1.68, 1)
